@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="探索 Ricky Studio 的视觉设计、代码交互与影视摄录作品。">
+  <title>Ricky Studio · 数字媒体作品集</title>
+  <link rel="stylesheet" href="desk.css?v=3">
+  <script src="studio.js?v=2" defer></script>
+</head>
+<body>
+  <main class="desk" aria-label="Ricky Studio 互动作品集">
+    <nav class="desk-nav" aria-label="主导航">
+      <a href="index.html" aria-current="page">home</a>
+      <a href="resume.html">about</a>
+      <a href="contact.html">contact</a>
+      <a href="portfolio.html">works</a>
+    </nav>
+    <button class="object airplane" type="button" aria-label="航空邮票"><img src="assets/desk-objects/airplane.png" alt=""></button>
+    <header class="desk-heading">
+      <h1 class="studio-title"><span class="sr-only">Ricky Studio</span></h1>
+      <p lang="en">Branding <span>/</span> Design <span>/</span> Visual Storytelling</p>
+    </header>
+    <section class="objects" aria-label="点击桌面物件">
+      <button class="object mat" type="button" style="--x:-4%;--y:40.5%;--w:34%;--h:48%"><img src="assets/desk-objects/cutting-mat.png" alt=""><span class="sr-only">切割垫</span></button>
+      <button class="object swatches" type="button" style="--x:5.6%;--y:46.5%;--w:19.7%;--h:23%"><img src="assets/desk-objects/swatches.png" alt=""><span class="sr-only">色卡</span></button>
+      <button class="object clip" type="button" style="--x:13.7%;--y:37.3%;--w:5%;--h:10.2%"><img src="assets/desk-objects/home-binder.png" alt=""><span class="sr-only">金属夹</span></button>
+      <button class="object pencil" type="button" style="--x:1.8%;--y:60.5%;--w:14.7%;--h:29%"><img src="assets/desk-objects/pencil.png" alt=""><span class="sr-only">铅笔</span></button>
+      <button class="object film" type="button" style="--x:34%;--y:66.4%;--w:23.3%;--h:24.6%"><img src="assets/desk-objects/film.png" alt=""><span class="sr-only">旅行胶片</span></button>
+      <button class="object sticky" type="button" style="--x:5.8%;--y:6.5%;--w:9.1%;--h:15.7%"><img src="assets/desk-objects/home-postage.png" alt=""><span class="sr-only">Ricky Studio 邮票</span></button>
+      <button class="object arrival" type="button" style="--x:71.2%;--y:7.9%;--w:7%;--h:9%"><img src="assets/desk-objects/arrival.png" alt=""><span class="sr-only">到达邮戳</span></button>
+      <button class="object printer" type="button" style="--x:63.5%;--y:43%;--w:34.6%;--h:49.71%;--slot-x:17%;--slot-y:67%;--slot-width:43%">
+        <img src="assets/desk-objects/home-printer.png" alt="">
+        <span class="printer-output" aria-hidden="true">
+          <span class="print-receipt">
+            <span class="receipt-masthead" lang="en">Ricky Studio <span>Portfolio Print</span></span>
+            <span class="receipt-heading">欢迎光临<span>Ricky 个人网站</span></span>
+            <span class="receipt-gallery">
+              <img src="assets/portfolio/thumb/page-02.webp" alt="">
+              <img src="assets/portfolio/thumb/page-09.webp" alt="">
+              <img src="assets/portfolio/thumb/page-16.webp" alt="">
+              <img src="assets/portfolio/thumb/page-20.webp" alt="">
+            </span>
+            <span class="receipt-colophon" lang="en">Branding · Design · Visual Storytelling</span>
+          </span>
+        </span>
+        <span class="sr-only">打印欢迎小票</span></button>
+    </section>
+    <p class="sr-only" id="print-status" role="status"></p>
+  </main>
+</body>
+</html>

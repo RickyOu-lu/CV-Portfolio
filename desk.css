@@ -1,0 +1,263 @@
+:root {
+  color-scheme: light;
+  --ink: #5b2a54;
+  --paper: #f5e8e3;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.desk {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1639 / 960;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--paper) url("assets/home-stage.jpg") center / cover no-repeat;
+}
+.desk-nav {
+  position: absolute;
+  top: 8.6%;
+  left: 29.5%;
+  width: 40.8%;
+  display: flex;
+  gap: 4.3%;
+  z-index: 2;
+}
+.desk-nav a {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 1.7em;
+  border: 1px solid #815579;
+  border-radius: 999px;
+  color: inherit;
+  font-size: clamp(.875rem, 1.55vw, 1.65rem);
+  font-weight: 550;
+  text-underline-offset: .12em;
+}
+.desk-nav a:hover, .desk-nav a[aria-current] { background: #d8b6d9cd; }
+.desk-heading {
+  position: absolute;
+  left: 30.9%;
+  top: 18%;
+  width: 37.6%;
+  text-align: center;
+}
+.studio-title {
+  width: 100%;
+  aspect-ratio: 517 / 267;
+  margin: 0;
+  background: url("assets/studio-desk.png") 54.032958% 23.851852% / 323.017408% auto no-repeat;
+  filter: brightness(1.09) hue-rotate(87deg) saturate(.72);
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse 76% 74%, #000 65%, transparent 96%);
+}
+.desk-heading p {
+  margin: .65em 0 0;
+  font-size: clamp(.625rem, .95vw, 1rem);
+  letter-spacing: .24em;
+  font-weight: 550;
+  text-transform: uppercase;
+}
+.desk-heading p span { margin: 0 1em; }
+.object {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.object > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(.3vw .55vw .38vw #50343c4a);
+}
+.object:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 2px dashed #88547d; outline-offset: 4px; }
+.airplane { --x: 40.4%; --y: 4.3%; --w: 3.6%; --h: 6.1%; z-index: 3; }
+.printer > img { filter: drop-shadow(.55vw .9vw .55vw #39242f61); }
+@media (prefers-reduced-motion: no-preference) {
+  .object.is-moving > img { animation: object-wiggle 340ms ease-out; }
+  .printer.is-moving > img { animation: object-bounce 260ms ease-out; }
+}
+@keyframes object-wiggle {
+  25% { transform: rotate(-3deg); }
+  55% { transform: rotate(2deg); }
+  80% { transform: rotate(-1deg); }
+}
+@keyframes object-bounce {
+  20% { transform: scale(.985); }
+  58% { transform: translateY(-2px) scale(1.035); }
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.printer-output {
+  position: absolute;
+  left: var(--slot-x);
+  top: var(--slot-y);
+  width: var(--slot-width);
+  height: 58%;
+  /* Angle the clipping area with the slot, so the paper feeds along the tray. */
+  transform-origin: top left;
+  transform: rotate(4deg) skewX(-32deg);
+  clip-path: inset(0 -12% -18% -12%);
+  pointer-events: none;
+  container-type: inline-size;
+}
+
+.printer-output::before {
+  content: "";
+  position: absolute;
+  inset: 17% -9% 4% 7%;
+  background: radial-gradient(ellipse, #53382c46 0%, transparent 70%);
+  transform: translate(6%, 12%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.printer.has-printed .printer-output::before {
+  opacity: 1;
+  animation: receipt-shadow 640ms ease-out 230ms both;
+}
+
+@keyframes receipt-shadow {
+  from { opacity: 0; }
+}
+
+.print-receipt {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 3cqi;
+  width: 92%;
+  aspect-ratio: 1.04;
+  margin: 0 auto;
+  padding: 5cqi 6.5cqi 4cqi;
+  color: #633853;
+  background:
+    linear-gradient(180deg, #6b46375e 0%, #ad82632c 7%, transparent 22%),
+    repeating-linear-gradient(105deg, #ad85670c 0 1px, transparent 1px 4px),
+    linear-gradient(120deg, #fff9ed, #f2e2d4);
+  border-bottom: 1px solid #b49681;
+  border-right: 1px solid #d0b39e;
+  box-shadow: 2px 3px 4px #55372955, 6px 10px 12px -3px #573f3c5c;
+  text-align: left;
+  visibility: hidden;
+  transform: translateY(-112%);
+}
+
+.receipt-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 1.4cqi;
+  border-bottom: 1px solid #935c753f;
+  font: 650 3.8cqi/1.1 Georgia, serif;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.receipt-masthead span { font: 550 2.8cqi/1.1 system-ui, sans-serif; letter-spacing: .12em; }
+
+.receipt-heading {
+  position: relative;
+  display: block;
+  font: 650 8.35cqi/1.05 "Songti SC", "Noto Serif CJK SC", serif;
+}
+.receipt-heading span {
+  display: block;
+  margin-top: .9cqi;
+  font: 500 4.2cqi/1.15 Georgia, "Songti SC", serif;
+  letter-spacing: .06em;
+}
+.receipt-heading::after {
+  content: "";
+  position: absolute;
+  right: 1cqi;
+  top: -1cqi;
+  width: 23cqi;
+  height: 16cqi;
+  background: url("assets/desk-objects/arrival.png") center / contain no-repeat;
+  opacity: .42;
+  transform: rotate(-9deg);
+}
+
+.receipt-gallery {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  gap: 2cqi;
+  padding: 1.5cqi;
+  border: 1px solid #ab7c8147;
+  background: #bc8b941a;
+}
+.receipt-gallery img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  background: #e8d8e9;
+}
+
+.receipt-colophon {
+  border-top: 1px dashed #9e718665;
+  padding-top: 1.55cqi;
+  font: 600 2.65cqi/1.1 system-ui, sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.printer.has-printed .print-receipt {
+  visibility: visible;
+  animation: feed-receipt 640ms cubic-bezier(.22, .75, .4, 1) 230ms both;
+}
+
+@keyframes feed-receipt {
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .printer.has-printed .print-receipt { animation: none; transform: none; }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .printer.has-printed .printer-output::before { animation: none; }
+}
+
+@media (max-width: 700px) {
+  .desk { aspect-ratio: 4 / 6; min-height: 36rem; }
+  .desk-nav { left: 6%; top: 4%; width: 88%; }
+  .desk-nav a { min-height: 2.25rem; }
+  .desk-heading { left: 9%; top: 17%; width: 82%; }
+  .desk-heading p { letter-spacing: .14em; }
+  .desk-heading p span { margin: 0 .4em; }
+  .airplane { --x: 31%; --y: 10%; --w: 8%; --h: 6%; }
+  .sticky { --x: 4% !important; --y: 11% !important; --w: 14% !important; --h: 10% !important; }
+  .arrival { --x: 82% !important; --y: 11% !important; --w: 14% !important; --h: 8% !important; }
+  .mat { --x: -11% !important; --y: 45% !important; --w: 60% !important; --h: 31% !important; }
+  .clip { --x: 16% !important; --y: 43% !important; --w: 10% !important; --h: 8% !important; }
+  .swatches { --x: 4% !important; --y: 52% !important; --w: 35% !important; --h: 14% !important; }
+  .pencil { --x: -1% !important; --y: 59% !important; --w: 24% !important; --h: 18% !important; }
+  .film { --x: 8% !important; --y: 77% !important; --w: 35% !important; --h: 18% !important; }
+  .printer { --x: 45% !important; --y: 58% !important; --w: 54% !important; height: auto; aspect-ratio: 1029 / 866; }
+}

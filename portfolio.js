@@ -46,6 +46,99 @@
     );
   }
 
+  const shelves = document.getElementById('library-shelves');
+  if (shelves) {
+    const shelfTypes = ['个人项目', '实习项目'];
+    shelves.innerHTML = shelfTypes.map((type) => {
+      const projects = PF_PROJECTS.filter((project) =>
+        project.facts.some(([label, value]) => label === '类型' && value === type)
+      );
+
+      return `<section class="library-shelf">
+        <h2>${type}</h2>
+        <ul class="library-books">
+          ${projects.map((project) => `<li>
+            <button type="button" class="library-book" data-book="${project.no}" aria-pressed="false">
+              <span class="library-book__title">${project.short || project.zh}</span>
+              <img src="${pageSrc(project.cover)}" alt="">
+              <span class="library-book__topic">${project.tags[0]} · ${project.no}</span>
+            </button>
+          </li>`).join('')}
+        </ul>
+      </section>`;
+    }).join('');
+
+    const machine = shelves.closest('.library-machine');
+    const keypad = document.getElementById('library-keypad');
+    const display = document.getElementById('library-display');
+    const emptyPickup = document.getElementById('library-pickup-empty');
+    const pickup = document.getElementById('library-pickup-link');
+    const pickupImage = document.getElementById('library-pickup-image');
+    const pickupTitle = document.getElementById('library-pickup-title');
+    keypad.innerHTML = PF_PROJECTS.map((project) =>
+      `<button type="button" data-book="${project.no}" aria-pressed="false" aria-label="${project.zh}">${project.no}</button>`
+    ).join('');
+
+    let transfer;
+    machine.addEventListener('click', async (event) => {
+      const button = event.target.closest('[data-book]');
+      if (!button) return;
+
+      const project = PF_PROJECTS.find((item) => item.no === button.dataset.book);
+      if (!project) return;
+
+      machine.querySelectorAll('[data-book]').forEach((item) => {
+        item.setAttribute('aria-pressed', String(item.dataset.book === project.no));
+      });
+
+      const name = project.short || project.zh;
+      transfer?.cancel();
+      pickup.hidden = true;
+      emptyPickup.hidden = false;
+      emptyPickup.textContent = '正在出书…';
+      display.textContent = `${name} · 出书中`;
+
+      const cover = shelves.querySelector(`[data-book="${project.no}"]`);
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && cover.animate) {
+        const start = cover.getBoundingClientRect();
+        const end = emptyPickup.parentElement.getBoundingClientRect();
+        const flyingBook = cover.cloneNode(true);
+        flyingBook.disabled = true;
+        flyingBook.removeAttribute('data-book');
+        flyingBook.setAttribute('aria-hidden', 'true');
+        flyingBook.classList.add('library-book--transfer');
+        Object.assign(flyingBook.style, {
+          left: `${start.left}px`, top: `${start.top}px`,
+          width: `${start.width}px`, height: `${start.height}px`,
+        });
+        document.body.append(flyingBook);
+        const x = end.left + (end.width - start.width) / 2 - start.left;
+        const y = end.top + (end.height - start.height) / 2 - start.top;
+        const animation = flyingBook.animate([
+          { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+          { transform: `translate(${x * .4}px, ${y * .57}px) scale(.85) rotate(-5deg)`, opacity: 1, offset: .55 },
+          { transform: `translate(${x}px, ${y}px) scale(.38)`, opacity: 0 },
+        ], { duration: 680, easing: 'cubic-bezier(.3,.1,.48,1)' });
+        transfer = animation;
+        try {
+          await animation.finished;
+        } catch {
+          return;
+        } finally {
+          flyingBook.remove();
+        }
+      }
+
+      display.textContent = `${name} · 可取阅`;
+      pickupTitle.textContent = name;
+      pickupImage.src = pageSrc(project.cover);
+      pickup.href = `portfolio-full.html#case-${project.no}`;
+      emptyPickup.hidden = true;
+      pickup.hidden = false;
+      transfer = undefined;
+    });
+  }
+
   /* ---------- 2. 滚动浮现 ---------- */
   const marks = document.querySelectorAll('.plate');
   if ('IntersectionObserver' in window) {
@@ -86,6 +179,7 @@
 
   /* ---------- 4. 大图预览 ---------- */
   const lb = document.getElementById('lb');
+  if (!lb) return;
   const lbImg = document.getElementById('lbImg');
   const lbTitle = document.getElementById('lbTitle');
   const lbSub = document.getElementById('lbSub');
@@ -186,7 +280,7 @@
     { passive: true }
   );
 
-  /* 深链接：portfolio.html#case-03 */
+  /* 深链接：portfolio-full.html#case-03 */
   if (location.hash && /^#case-/.test(location.hash)) {
     const el = document.querySelector(location.hash);
     if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));

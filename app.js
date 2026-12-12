@@ -110,7 +110,7 @@
           const cls = row.cls.split(' ')[i];
           const tags = p.tags.map((t) => `<li>${t}</li>`).join('');
           return `<article class="work ${cls} reveal" style="--d:${i * 0.08}s">
-            <a class="work__plate" href="portfolio.html#case-${p.no}" aria-label="查看案例 ${p.zh}">
+            <a class="work__plate" href="portfolio-full.html#case-${p.no}" aria-label="查看案例 ${p.zh}">
               <img src="${pageSrc(p.cover)}" alt="${p.zh} 封面页" width="900" height="318" loading="lazy" />
               <span class="work__no">${p.no}</span>
               <span class="work__go">查看案例 <span aria-hidden="true">↗</span></span>

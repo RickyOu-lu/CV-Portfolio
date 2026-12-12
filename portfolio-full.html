@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<script>document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#c8a6f7" />
+<meta name="description" content="欧芮绮的完整作品集：车载 HMI、乡村振兴、博物馆文创、智能座舱，共 5 个项目 25 页。" />
+<meta property="og:title" content="完整作品集 / 欧芮绮" />
+<meta property="og:description" content="5 个项目，25 页完整推演过程。" />
+<title>完整作品集 · 欧芮绮</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23211e26'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' fill='%23c7a5f6' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=5" />
+</head>
+<body>
+<a class="skip" href="#pf-cases">跳到案例</a>
+
+<header class="site-header" id="header">
+  <div class="shell site-header__inner">
+    <a class="wordmark" href="index.html" aria-label="欧芮绮 首页"><i>R</i> Ruiqi Ou</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="resume.html#work">精选作品</a>
+      <a href="portfolio.html">作品贩卖机</a>
+      <a href="resume.html">关于我</a>
+    </nav>
+    <a class="header-cta" href="contact.html">联系我 <span aria-hidden="true">↗</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="打开菜单" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="shell">
+    <a href="index.html">首页 <small>01</small></a>
+    <a href="resume.html#work">精选作品 <small>02</small></a>
+    <a href="portfolio.html">完整作品集 <small>03</small></a>
+    <a href="resume.html">关于我 <small>04</small></a>
+    <a href="contact.html">联系我 <small>05</small></a>
+  </div>
+</div>
+
+<main>
+  <header class="shell library-heading full-library-heading">
+    <div><p>Ricky Studio · Works</p><h1>完整作品集</h1></div>
+    <a href="portfolio.html">返回作品贩卖机</a>
+  </header>
+  <nav class="chapters" id="chapters" aria-label="作品集章节">
+    <div class="shell chapters__inner">
+      <span class="chapters__label">Chapters</span>
+      <a href="#case-cover" data-target="case-cover"><b>00</b> 封面</a>
+      <!-- 项目章节由 portfolio.js 注入 -->
+    </div>
+  </nav>
+
+  <div class="shell plate-cover" id="case-cover">
+    <button class="plate" data-index="1" aria-label="查看封面大图">
+      <img src="assets/portfolio/thumb/page-01.webp" alt="作品集封面：Portfolio / Ou Ruiqi 2026" width="900" height="318" />
+      <span class="plate__tag">COVER / 封面</span>
+    </button>
+  </div>
+
+  <section class="shell pf-cases" id="pf-cases"><!-- 案例由 portfolio.js 注入 --></section>
+
+  <div class="shell pf-thanks">
+    <button class="plate" data-index="25" aria-label="查看结尾页大图">
+      <img src="assets/portfolio/thumb/page-25.webp" alt="作品集结尾页：Thanks for watching" width="900" height="318" loading="lazy" />
+      <span class="plate__tag">THANKS / 结尾</span>
+    </button>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="shell site-footer__inner">
+    <span>© 2026 Ruiqi Ou · 欧芮绮</span>
+    <span>5 projects / 25 pages · 按 ← → 或点击放大浏览</span>
+    <a href="index.html">返回首页 ↑</a>
+  </div>
+</footer>
+
+<!-- 大图预览 -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="作品集大图预览" aria-hidden="true">
+  <div class="lb__bar">
+    <span class="lb__eyebrow">Ruiqi Ou · Full portfolio</span>
+    <button class="lb__close" id="lbClose" aria-label="关闭预览">✕</button>
+  </div>
+  <div class="lb__stage">
+    <button class="lb__nav lb__prev" id="lbPrev" aria-label="上一页">←</button>
+    <img id="lbImg" src="" alt="" />
+    <button class="lb__nav lb__next" id="lbNext" aria-label="下一页">→</button>
+  </div>
+  <div class="lb__info">
+    <h3><span id="lbTitle">—</span><small id="lbSub"></small></h3>
+    <span class="lb__counter" id="lbCounter">01 / 25</span>
+  </div>
+  <div class="lb__rail" id="lbRail" aria-label="页面缩略图"></div>
+</div>
+
+<div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+<script src="data.js?v=3"></script>
+<script src="app.js?v=3"></script>
+<script src="portfolio.js?v=5"></script>
+</body>
+</html>
